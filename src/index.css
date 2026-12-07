@@ -23,3 +23,13 @@ html {
 .awards-marquee:hover {
   animation-play-state: paused;
 }
+
+/* Horizontally scrollable rows (tabs, filters) without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
