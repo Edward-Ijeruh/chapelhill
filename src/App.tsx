@@ -1,4 +1,9 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 import Navbar from "./Components/Navbar";
 import Footer from "./Components/Footer";
 import ScrollToTop from "./Components/ScrollToTop";
@@ -18,6 +23,7 @@ import FinancialTechnologyPage from "./pages/what-we-do/FinancialTechnologyPage"
 import InternationalPage from "./pages/what-we-do/InternationalPage";
 import GhanaPage from "./pages/what-we-do/GhanaPage";
 import InvestmentsPage from "./pages/what-we-do/InvestmentsPage";
+import TheFirmPage from "./pages/TheFirm";
 
 export default function App() {
   return (
@@ -86,7 +92,7 @@ export default function App() {
 
             <Route path="/our-impact" element={<OurImpactPage />} />
             <Route path="/contact" element={<ContactPage />} />
-
+            <Route path="/the-firm" element={<TheFirmPage />} />
             {/* Other pages will go here */}
             {/* <Route path="/about" element={<AboutPage />} /> */}
           </Routes>

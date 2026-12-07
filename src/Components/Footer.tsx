@@ -1,16 +1,23 @@
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaXTwitter,
+  FaLinkedinIn,
+} from "react-icons/fa6";
 import NavLogo from "../assets/images/logo/chapel-hill-denham-logo-retina-white-version.png";
 
 const firmLinks = [
-  { label: "Overview", href: "/about" },
-  { label: "Our DNA", href: "/about/our-dna" },
+  { label: "The Firm", href: "/the-firm" },
   { label: "Leadership", href: "/leadership" },
-  { label: "Awards", href: "/awards" },
+  { label: "News & Insights", href: "/news-and-insights" },
+  { label: "Careers", href: "/careers" },
+  { label: "Legal Disclosures", href: "/legal-disclosure" },
 ];
 
 const serviceLinks = [
   { label: "Capital Markets", href: "/services/capital-markets" },
-  { label: "Pensions", href: "/services/pensions" },
-  { label: "Insurance", href: "/services/insurance" },
+  { label: "Retirement Services", href: "/services/retirement-services" },
+  { label: "Protection", href: "/services/protection" },
   { label: "Financial Technology", href: "/services/financial-technology" },
   { label: "International", href: "/services/international" },
   { label: "Investments", href: "/services/investments" },
@@ -54,9 +61,9 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* The Firm */}
+          {/* Quick Links */}
           <div>
-            <h4 className={headingClass}>The Firm</h4>
+            <h4 className={headingClass}>Quick Links</h4>
             <ul className="flex flex-col items-start gap-2.5">
               {firmLinks.map((item) => (
                 <li key={item.label}>
@@ -94,7 +101,7 @@ export default function Footer() {
                   10 Bankole Oki Street, Ikoyi, Lagos, Nigeria
                 </p>
                 <p className="mt-1 text-[12px] leading-5 text-white/60">
-                  Tel: 0700 CHAPEL HILL
+                  Tel: 0700 CHAPEL HILL (0700 242 735 4455)
                 </p>
               </div>
 
@@ -103,17 +110,16 @@ export default function Footer() {
                   Abuja
                 </h5>
                 <p className="text-[12px] leading-6 text-white/60">
-                  Mabon Place, 46 Gana Street, Maitama, Abuja.
+                  Mabon Place, 46 Gana Street, Maitama, Abuja, Nigeria.
                 </p>
               </div>
 
               <div>
                 <h5 className="mb-1.5 text-[13px] font-medium text-white">
-                  Accra
+                  Ghana
                 </h5>
                 <p className="text-[12px] leading-6 text-white/60">
-                  Suite 2, The Labone Office Park, Sithole Street, Labone,
-                  Accra, Ghana.
+                  27A Mankralo Street East Cantonments, Accra, Ghana.
                 </p>
                 <p className="mt-1 text-[12px] leading-5 text-white/60">
                   Tel: +233 30 2 766 865
@@ -124,17 +130,53 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[11px] leading-5 text-white/45">
             © {new Date().getFullYear()} Chapel Hill Denham. All Rights
             Reserved.
           </p>
-          <a
-            href="/"
-            className="w-fit text-[11px] leading-5 text-white/45 transition-colors hover:text-white/80"
-          >
-            Chapel Hill Denham
-          </a>
+
+          <div className="flex items-center gap-5">
+            <a
+              href="https://web.facebook.com/chapel.hilldenham.7"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="text-white/50 transition-colors duration-200 hover:text-white"
+            >
+              <FaFacebookF size={15} />
+            </a>
+
+            <a
+              href="https://www.instagram.com/chapelhilldenham"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="text-white/50 transition-colors duration-200 hover:text-white"
+            >
+              <FaInstagram size={16} />
+            </a>
+
+            <a
+              href="https://twitter.com/ChapelhillNG"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X (Twitter)"
+              className="text-white/50 transition-colors duration-200 hover:text-white"
+            >
+              <FaXTwitter size={15} />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/company/chapel-hill-denham"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="text-white/50 transition-colors duration-200 hover:text-white"
+            >
+              <FaLinkedinIn size={16} />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

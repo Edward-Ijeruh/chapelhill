@@ -11,10 +11,16 @@ type ServiceItem = {
   children?: { title: string; link: string }[];
 };
 
+type DropdownItem = {
+  label: string;
+  href: string;
+  description?: string;
+};
+
 type MenuItem = {
   label: string;
-  href?: string;
-  dropdown?: string[] | ServiceItem[];
+  href: string;
+  dropdown?: DropdownItem[] | ServiceItem[];
 };
 
 // Order, names and blurbs follow the website content draft
@@ -34,54 +40,69 @@ const serviceItems: ServiceItem[] = segments.map((segment) => ({
 const menuItems: MenuItem[] = [
   {
     label: "The Firm",
-    dropdown: ["Overview", "Our DNA", "Leadership", "Awards"],
-  },
-  {
-    label: "What We Do",
-    dropdown: serviceItems,
-  },
-  {
-    label: "Our Impact",
-    dropdown: ["Impact Statement", "SDGs in Action", "Commitments"],
-  },
-  {
-    label: "News & Insights",
-    dropdown: ["Press Releases", "Insights", "News"],
-  },
-  {
-    label: "Careers",
+    href: "/the-firm",
     dropdown: [
-      "Working at Chapel Hill Denham",
-      "Management Development Programme",
-      "Internships",
-      "Experienced Hires",
+      { label: "Overview", href: "/#business-overview" },
+      { label: "Our DNA", href: "/the-firm#our-dna" },
+      { label: "Leadership", href: "/the-firm#leadership" },
+      { label: "Awards", href: "/the-firm#awards" },
     ],
   },
   {
-    label: "Contact Us",
-    dropdown: ["Our Offices", "Contact Form"],
+    label: "What We Do",
+    href: "/services",
+    dropdown: serviceItems.map((service) => ({
+      label: service.title,
+      href: service.link,
+      description: service.description,
+    })),
+  },
+  {
+    label: "Our Impact",
+    href: "/our-impact",
+  },
+  {
+    label: "News & Insights",
+    href: "/insights",
+    dropdown: [
+      { label: "Press Releases", href: "/insights/press-releases" },
+      { label: "Insights", href: "/insights" },
+      { label: "News", href: "/insights/news" },
+    ],
+  },
+  {
+    label: "Careers",
+    href: "/careers",
+    dropdown: [
+      { label: "Working at Chapel Hill Denham", href: "/careers" },
+      {
+        label: "Management Development Programme",
+        href: "/careers/management-development-programme",
+      },
+      { label: "Internships", href: "/careers/internships" },
+      { label: "Experienced Hires", href: "/careers/experienced-hires" },
+    ],
+  },
+  {
+    label: "Contact",
+    href: "/contact",
   },
 ];
 
-const simpleLinks: Record<string, string> = {
-  Overview: "/about",
-  "Our DNA": "/about#our-dna",
-  Leadership: "/about#leadership",
-  Awards: "/about#awards",
-  "Press Releases": "/insights?type=press-releases",
-  Insights: "/insights",
-  News: "/insights?type=news",
-  "Working at Chapel Hill Denham": "/careers",
-  "Management Development Programme":
-    "/careers/management-development-programme",
-  Internships: "/careers/internships",
-  "Experienced Hires": "/careers/experienced-hires",
-  "Impact Statement": "/our-impact#impact-statement",
-  "SDGs in Action": "/our-impact#sdgs-in-action",
-  Commitments: "/our-impact#commitments",
-  "Our Offices": "/contact#our-offices",
-  "Contact Form": "/contact#contact-form",
-};
+// const simpleLinks: Record<string, string> = {
+//   Overview: "/about",
+//   "Our DNA": "/about#our-dna",
+//   Leadership: "/about#leadership",
+//   Awards: "/about#awards",
+//   "Press Releases": "/insights?type=press-releases",
+//   Insights: "/insights",
+//   News: "/insights?type=news",
+//   "Working at Chapel Hill Denham": "/careers",
+//   "Management Development Programme":
+//     "/careers/management-development-programme",
+//   Internships: "/careers/internships",
+//   "Experienced Hires": "/careers/experienced-hires",
+// };
 
 const panelVariants = {
   hidden: { opacity: 0, y: 10, filter: "blur(4px)" },
@@ -328,7 +349,7 @@ export default function Navbar() {
                             isServiceMenu(item)
                               ? "/services"
                               : item.label === "The Firm"
-                                ? "/about"
+                                ? "/the-firm"
                                 : item.label === "News & Insights"
                                   ? "/insights"
                                   : item.label === "Our Impact"
@@ -357,43 +378,15 @@ export default function Navbar() {
                       {/* Consistent menu links */}
                       <div className="col-span-8 grid grid-cols-2 gap-x-8">
                         {item.dropdown?.map((sub, index) => {
-                          const isService = typeof sub !== "string";
-                          const title = isService ? sub.title : sub;
-                          const description = isService
-                            ? sub.description
-                            : item.label === "The Firm"
-                              ? ({
-                                  Overview:
-                                    "An introduction to our firm and what we stand for.",
-                                  "Our DNA":
-                                    "The principles and values that shape our approach.",
-                                  Leadership:
-                                    "Meet the people guiding our firm.",
-                                  Awards:
-                                    "Recognition of our work and expertise.",
-                                }[sub] ?? "")
-                              : item.label === "News & Insights"
-                                ? ({
-                                    "Press Releases":
-                                      "The latest announcements from our firm.",
-                                    Insights:
-                                      "Research and perspectives on markets and investment.",
-                                    News: "Recent developments and firm updates.",
-                                  }[sub] ?? "")
-                                : item.label !== "Careers"
-                                  ? ""
-                                  : ({
-                                    "Working at Chapel Hill Denham":
-                                      "Discover our culture and working environment.",
-                                    "Management Development Programme":
-                                      "Build your capabilities and develop your career.",
-                                    Internships:
-                                      "Gain practical experience and learn from our teams.",
-                                    "Experienced Hires":
-                                      "Bring your expertise to a team focused on impact.",
-                                  }[sub] ?? "");
+                          const title = "title" in sub ? sub.title : sub.label;
+                          const description = sub.description;
+                          const href = "title" in sub ? sub.link : sub.href;
 
-                          if (isService && sub.children) {
+                          if (
+                            isServiceMenu(item) &&
+                            "title" in sub &&
+                            sub.children
+                          ) {
                             const subOpen = openSubmenu === sub.title;
 
                             return (
@@ -421,7 +414,9 @@ export default function Navbar() {
                                   />
                                   <span>
                                     <span
-                                      style={{ fontFamily: '"Roboto Serif", serif' }}
+                                      style={{
+                                        fontFamily: '"Roboto Serif", serif',
+                                      }}
                                       className="text-xl font-normal tracking-[-0.025em] text-white/90 transition-colors group-hover:text-[#e9e6de]"
                                     >
                                       {title}
@@ -459,7 +454,9 @@ export default function Navbar() {
                                         >
                                           <a
                                             href={child.link}
-                                            onClick={() => setOpenDropdown(null)}
+                                            onClick={() =>
+                                              setOpenDropdown(null)
+                                            }
                                             className="flex h-full items-center gap-3 px-5 py-4 text-[13px] text-white/70 transition-colors hover:bg-white/[0.035] hover:text-[#e9e6de]"
                                           >
                                             <span className="h-px w-3 shrink-0 bg-[#bb7332]" />
@@ -477,9 +474,7 @@ export default function Navbar() {
                           return (
                             <motion.a
                               key={title}
-                              href={
-                                isService ? sub.link : (simpleLinks[sub] ?? "#")
-                              }
+                              href={href}
                               onClick={() => setOpenDropdown(null)}
                               initial={{ opacity: 0, y: 8 }}
                               animate={{ opacity: 1, y: 0 }}
@@ -487,12 +482,7 @@ export default function Navbar() {
                                 duration: 0.3,
                                 delay: index * 0.045,
                               }}
-                              className={`group relative flex min-h-[126px] flex-col justify-center border-b border-white/10 py-5 pl-5 transition-colors duration-300 hover:bg-white/[0.035] ${
-                                isService &&
-                                index === (item.dropdown?.length ?? 0) - 1
-                                  ? "col-span-2"
-                                  : ""
-                              }`}
+                              className="group relative flex min-h-[126px] flex-col justify-center border-b border-white/10 py-5 pl-5 transition-colors duration-300 hover:bg-white/[0.035]"
                             >
                               <span className="absolute bottom-0 left-0 top-0 w-[2px] origin-bottom scale-y-0 bg-[#bb7332] transition-transform duration-300 group-hover:scale-y-100" />
 
@@ -503,9 +493,11 @@ export default function Navbar() {
                                 {title}
                               </span>
 
-                              <p className="mt-2 max-w-md text-xs leading-6 text-white/50">
-                                {description}
-                              </p>
+                              {description && (
+                                <p className="mt-2 max-w-md text-xs leading-6 text-white/50">
+                                  {description}
+                                </p>
+                              )}
                             </motion.a>
                           );
                         })}
@@ -694,16 +686,19 @@ export default function Navbar() {
                                 ) : (
                                   <div className="mb-5 border-l border-[#bb7332]/60 pl-4">
                                     {item.dropdown?.map((sub) => {
-                                      if (typeof sub !== "string") return null;
+                                      const title =
+                                        "title" in sub ? sub.title : sub.label;
+                                      const href =
+                                        "title" in sub ? sub.link : sub.href;
 
                                       return (
                                         <a
-                                          key={sub}
-                                          href={simpleLinks[sub] ?? "#"}
+                                          key={title}
+                                          href={href}
                                           onClick={closeMobileMenu}
                                           className="flex min-h-12 items-center border-b border-white/[0.07] py-3 text-sm text-white/60 transition-colors last:border-b-0 hover:text-[#e9e6de]"
                                         >
-                                          {sub}
+                                          {title}
                                         </a>
                                       );
                                     })}
