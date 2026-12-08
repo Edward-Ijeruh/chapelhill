@@ -63,11 +63,11 @@ const menuItems: MenuItem[] = [
   },
   {
     label: "News & Insights",
-    href: "/insights",
+    href: "/news-insights",
     dropdown: [
-      { label: "Press Releases", href: "/insights/press-releases" },
-      { label: "Insights", href: "/insights" },
-      { label: "News", href: "/insights/news" },
+      { label: "Press Releases", href: "/news-insights#press-releases" },
+      { label: "Insights", href: "/news-insights#insights" },
+      { label: "News", href: "/news-insights#news" },
     ],
   },
   {
@@ -77,10 +77,10 @@ const menuItems: MenuItem[] = [
       { label: "Working at Chapel Hill Denham", href: "/careers" },
       {
         label: "Management Development Programme",
-        href: "/careers/management-development-programme",
+        href: "/careers#management-development-programme",
       },
-      { label: "Internships", href: "/careers/internships" },
-      { label: "Experienced Hires", href: "/careers/experienced-hires" },
+      { label: "Internships", href: "/careers#internships" },
+      { label: "Experienced Hires", href: "/careers#experienced-hires" },
     ],
   },
   {
@@ -351,7 +351,7 @@ export default function Navbar() {
                               : item.label === "The Firm"
                                 ? "/the-firm"
                                 : item.label === "News & Insights"
-                                  ? "/insights"
+                                  ? "/news-insights"
                                   : item.label === "Our Impact"
                                     ? "/our-impact"
                                     : item.label === "Contact Us"

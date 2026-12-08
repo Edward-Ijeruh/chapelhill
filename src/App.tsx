@@ -9,6 +9,8 @@ import Footer from "./Components/Footer";
 import ScrollToTop from "./Components/ScrollToTop";
 import HomePage from "./pages/HomePage";
 import OurImpactPage from "./pages/OurImpactPage";
+import NewsInsights from "./pages/NewsInsights";
+import Careers from "./pages/Careers";
 import ContactPage from "./pages/ContactPage";
 import WhatWeDoPage from "./pages/what-we-do/WhatWeDoPage";
 import CapitalMarketsPage from "./pages/what-we-do/CapitalMarketsPage";
@@ -91,10 +93,10 @@ export default function App() {
             <Route path="/services/investments" element={<InvestmentsPage />} />
 
             <Route path="/our-impact" element={<OurImpactPage />} />
+            <Route path="/news-insights" element={<NewsInsights />} />
+            <Route path="/careers" element={<Careers />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/the-firm" element={<TheFirmPage />} />
-            {/* Other pages will go here */}
-            {/* <Route path="/about" element={<AboutPage />} /> */}
           </Routes>
         </main>
 
