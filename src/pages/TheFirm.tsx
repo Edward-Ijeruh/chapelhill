@@ -648,7 +648,7 @@ export default function TheFirm() {
                   exit={{ opacity: 0, y: 15, scale: 0.98 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   onClick={(event) => event.stopPropagation()}
-                  className="relative my-auto flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden border border-white/10 bg-[#e9e6de] text-[#0c232e] shadow-2xl"
+                  className="relative my-auto flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden border border-white/10 bg-white text-[#0c232e] shadow-2xl"
                 >
                   {/* Modal Header */}
                   <div className="relative shrink-0 overflow-hidden bg-[#0c232e] px-6 py-7 text-white sm:px-10 sm:py-9">

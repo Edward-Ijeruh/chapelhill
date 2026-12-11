@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "news-001",
+    "title": "Nigeria Dollar Income Fund – H1 2026 Dividend Distribution",
+    "publishedAt": "2026-07-3",
+    "category": "company-news",
+    "linkType": "pdf",
+    "pdfUrl": "/pdfs/NDIF-H1-2026-Distribution-Notice-to-Unitholders.pdf"
+  },
+  {
+    "_id": "news-002",
+    "title": "Chapel Hill Denham Money Market Fund – Q2 2026 Dividend Distribution",
+    "publishedAt": "2026-07-2",
+    "category": "events",
+    "linkType": "pdf",
+    "pdfUrl": "/pdfs/Q2-2026-Dividend-Notice.pdf"
+  },
+  {
+    "_id": "news-003",
+    "title": "Chapel Hill Denham Nigeria Dollar Income Fund – H2 2025 Income Distribution",
+    "publishedAt": "2026-01-7",
+    "category": "media-coverage",
+    "linkType": "pdf",
+    "pdfUrl": "/pdfs/NDIF-H2-2025-Distribution-Notice-to-Unitholders.pdf"
+  },
+  {
+    "_id": "news-004",
+    "title": "Chapel Hill Denham Money Market Fund – Quarterly Dividend Distribution",
+    "publishedAt": "2026-01-6",
+    "category": "events",
+    "linkType": "pdf",
+    "pdfUrl": "/pdfs/Q4-2025-Dividend-Notice.pdf"
+  },
+
+  {
+    "_id": "news-005",
+    "title": "Update: Women’s Balanced Fund",
+    "publishedAt": "2024-11-15",
+    "category": "company-news",
+    "linkType": "page",
+    "slug": "latest-company-activities",
+    "excerpt": "Please access the relevant documents below:",
+    "content": [
+      {
+        "type": "link",
+        "text": "Amalgamation Explanatory",
+        "url": "https://drive.google.com/file/d/1JYGUgLAAyGr8yRECw0Y8fmAuksWFo9Qp/view?usp=drive_link"
+      },
+      {
+        "type": "link",
+        "text": "Paramount Equity Fund Proxy Form",
+        "url": "https://drive.google.com/file/d/19Gu6WXxvC7inpg-UoUJ7bFyCZH03cVCL/view?usp=drive_link"
+      },
+      {
+        "type": "link",
+        "text": "Women's Balanced Fund Proxy Form",
+        "url": "https://drive.google.com/file/d/1fJRJZtPs6Zuethh2YUu9ehVub_A-UByG/view?usp=drive_link"
+      }
+    ],
+    "featuredImage": ""
+  }
+]

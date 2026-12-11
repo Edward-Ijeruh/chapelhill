@@ -5,6 +5,7 @@ import ScrollToTop from "./Components/ScrollToTop";
 import HomePage from "./pages/HomePage";
 import OurImpactPage from "./pages/OurImpactPage";
 import NewsInsights from "./pages/NewsInsights";
+import NewsDetail from "./pages/NewsDetail";
 import Careers from "./pages/Careers";
 import ContactPage from "./pages/ContactPage";
 import WhatWeDoPage from "./pages/what-we-do/WhatWeDoPage";
@@ -47,6 +48,7 @@ export default function App() {
 
             <Route path="/our-impact" element={<OurImpactPage />} />
             <Route path="/news-insights" element={<NewsInsights />} />
+            <Route path="/news-insights/:type/:slug" element={<NewsDetail />} />
             <Route path="/careers" element={<Careers />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/the-firm" element={<TheFirmPage />} />
