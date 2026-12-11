@@ -3,9 +3,10 @@ import type { FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import PageHero from "../Components/page/PageHero";
-import Eyebrow from "../Components/page/Eyebrow";
+import heroImage from "../assets/images/homepage/section-5-img-1.jpg";
+import Section from "../Components/page/Section";
 import BorderedCell, { BorderedGrid } from "../Components/page/BorderedCell";
-import { container, serif } from "../Components/page/styles";
+import { serif } from "../Components/page/styles";
 
 const CONTACT_EMAIL = "info@chapelhilldenham.com";
 
@@ -92,7 +93,7 @@ function buildMailto(values: Values) {
 }
 
 const inputClass =
-  "w-full border-0 border-b bg-transparent px-0 pb-3 pt-2 text-base text-[#0d1d26] outline-none transition-colors placeholder:text-[#17252b]/30 focus:border-[#bb7332]";
+  "w-full border-0 border-b bg-transparent px-0 pb-3 pt-2 text-base text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#bb7332]";
 
 function ContactForm() {
   const [values, setValues] = useState<Values>(emptyValues);
@@ -121,13 +122,13 @@ function ContactForm() {
 
   const errorFor = (name: FieldName) =>
     errors[name] && (
-      <p id={`contact-${name}-error`} className="mt-2 text-xs text-[#b0412e]">
+      <p id={`contact-${name}-error`} className="mt-2 text-xs text-[#f0a08c]">
         {errors[name]}
       </p>
     );
 
   const borderFor = (name: FieldName) =>
-    errors[name] ? "border-[#b0412e]" : "border-[#17252b]/25";
+    errors[name] ? "border-[#f0a08c]" : "border-white/25";
 
   return (
     <AnimatePresence mode="wait">
@@ -145,11 +146,11 @@ function ContactForm() {
           </span>
           <h3
             style={serif}
-            className="mt-8 text-3xl font-normal tracking-[-0.045em] text-[#0d1d26] md:text-4xl"
+            className="mt-8 text-3xl font-normal tracking-[-0.045em] text-white md:text-4xl"
           >
             Your email is ready to send.
           </h3>
-          <p className="mt-4 max-w-md text-sm leading-7 text-[#59636a]">
+          <p className="mt-4 max-w-md text-sm leading-7 text-white/65">
             We've opened your email app with your enquiry addressed to{" "}
             {CONTACT_EMAIL}. Press send there to reach our team. If nothing
             opened, you can email us directly.
@@ -157,7 +158,7 @@ function ContactForm() {
           <div className="mt-8 flex flex-wrap gap-6">
             <a
               href={buildMailto(values)}
-              className="border-b border-[#17252b]/30 pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#17252b] transition-colors hover:border-[#0d1d26]"
+              className="border-b border-[#bb7332] pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:text-white/65"
             >
               Open email again
             </a>
@@ -167,7 +168,7 @@ function ContactForm() {
                 setValues(emptyValues);
                 setSent(false);
               }}
-              className="border-b border-[#17252b]/30 pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#17252b] transition-colors hover:border-[#0d1d26]"
+              className="border-b border-[#bb7332] pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:text-white/65"
             >
               Start a new enquiry
             </button>
@@ -187,7 +188,7 @@ function ContactForm() {
             <div key={field.name} className={field.wide ? "sm:col-span-2" : ""}>
               <label
                 htmlFor={`contact-${field.name}`}
-                className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#17252b]/60"
+                className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60"
               >
                 {field.label}
                 {field.required && <span className="text-[#bb7332]"> *</span>}
@@ -212,7 +213,7 @@ function ContactForm() {
           <div className="sm:col-span-2">
             <label
               htmlFor="contact-enquiry"
-              className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#17252b]/60"
+              className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60"
             >
               Enquiry<span className="text-[#bb7332]"> *</span>
             </label>
@@ -230,12 +231,12 @@ function ContactForm() {
           </div>
 
           <div className="flex flex-col gap-5 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs leading-5 text-[#17252b]/50">
+            <p className="text-xs leading-5 text-white/50">
               <span className="text-[#bb7332]">*</span> Required fields
             </p>
             <button
               type="submit"
-              className="group inline-flex w-fit items-center gap-5 rounded-tl-xl rounded-br-xl rounded-tr-none rounded-bl-none bg-[#bb7332] px-7 py-4 text-sm font-medium text-white transition-colors duration-300 hover:bg-[#17252b]"
+              className="group inline-flex w-fit items-center gap-5 rounded-tl-xl rounded-br-xl rounded-tr-none rounded-bl-none bg-[#bb7332] px-7 py-4 text-sm font-medium text-white transition-colors duration-300 hover:bg-white hover:text-[#0d1d26]"
             >
               Send
               <ArrowRight
@@ -252,87 +253,51 @@ function ContactForm() {
 
 export default function ContactPage() {
   return (
-    <>
-      <PageHero
-        crumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
-        title="Contact Us"
-      />
+    <main className="overflow-hidden bg-[#e9e6de] text-[#0c232e]">
+      <PageHero title="Contact Us" image={heroImage} />
 
-      {/* Offices */}
-      <section id="our-offices" className="bg-white py-20 text-[#0d1d26] md:py-28">
-        <div className={container}>
-          <div className="mx-auto mb-12 max-w-7xl md:mb-16">
-            <Eyebrow label="Contact Us" />
-            <h2
-              style={serif}
-              className="mt-8 text-4xl font-normal leading-[1.05] tracking-[-0.055em] md:text-5xl"
+      <Section id="our-offices" title="Our Offices">
+        <BorderedGrid className="md:grid-cols-3">
+          {offices.map((office, index) => (
+            <BorderedCell
+              key={office.city}
+              index={index}
+              className="min-h-[300px]"
             >
-              Our Offices
-            </h2>
-          </div>
-
-          <BorderedGrid className="md:grid-cols-3">
-            {offices.map((office, index) => (
-              <BorderedCell
-                key={office.city}
-                index={index}
-                className="min-h-[320px]"
-              >
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#bb7332]">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3
-                  style={serif}
-                  className="mt-5 text-4xl font-normal tracking-[-0.055em] md:text-5xl"
-                >
-                  {office.city}
-                </h3>
-                <address className="mt-6 text-sm not-italic leading-7 text-[#17252b]/70">
-                  {office.lines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </address>
-                {office.tel && (
-                  <a
-                    href={office.tel.href}
-                    className="mt-4 w-fit text-sm text-[#0d1d26] underline decoration-[#17252b]/25 underline-offset-4 transition-colors hover:decoration-[#bb7332]"
-                  >
-                    Tel: {office.tel.label}
-                  </a>
-                )}
-              </BorderedCell>
-            ))}
-          </BorderedGrid>
-        </div>
-      </section>
-
-      {/* Contact form */}
-      <section
-        id="contact-form"
-        className="overflow-hidden bg-[#e9e6de] text-[#17252b]"
-      >
-        <div className="mx-auto grid max-w-[1600px] lg:grid-cols-12">
-          <div className="relative overflow-hidden px-6 py-20 md:px-12 md:py-28 lg:col-span-5 lg:px-20">
-            <div className="pointer-events-none absolute -bottom-24 -left-20 h-80 w-80 rounded-full border border-[#17252b]/10" />
-            <div className="pointer-events-none absolute -bottom-10 -left-6 h-56 w-56 rounded-full border border-[#17252b]/10" />
-            <div className="relative">
-              <Eyebrow label="Contact Us" />
-              <h2
+              <h3
                 style={serif}
-                className="mt-8 max-w-md text-[clamp(2.25rem,4vw,4rem)] leading-[1.02] tracking-[-0.065em]"
+                className="text-[clamp(1.8rem,2.8vw,3.1rem)] font-normal leading-[1.08] tracking-[-0.055em] text-[#0c232e]"
               >
-                Contact Form
-              </h2>
-            </div>
-          </div>
+                {office.city}
+              </h3>
+              <address className="mt-7 text-base not-italic leading-[1.8] text-[#59636a]">
+                {office.lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </address>
+              {office.tel && (
+                <a
+                  href={office.tel.href}
+                  className="mt-4 w-fit text-sm text-[#0c232e] underline decoration-[#bb7332] underline-offset-4 transition-colors hover:text-[#17252b]/65"
+                >
+                  Tel: {office.tel.label}
+                </a>
+              )}
+              <div className="mt-auto pt-10">
+                <div className="h-px w-8 bg-[#bb7332] transition-all duration-300 group-hover:w-14" />
+              </div>
+            </BorderedCell>
+          ))}
+        </BorderedGrid>
+      </Section>
 
-          <div className="bg-white/60 px-6 py-16 md:px-12 md:py-24 lg:col-span-7 lg:px-16 xl:px-20">
-            <ContactForm />
-          </div>
+      <Section id="contact-form" title="Contact Form" tone="dark">
+        <div className="mx-auto max-w-3xl">
+          <ContactForm />
         </div>
-      </section>
-    </>
+      </Section>
+    </main>
   );
 }

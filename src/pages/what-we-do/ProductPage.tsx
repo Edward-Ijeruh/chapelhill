@@ -1,62 +1,42 @@
 import { Navigate, useParams } from "react-router-dom";
 import PageHero from "../../Components/page/PageHero";
-import PartnerBand from "../../Components/page/PartnerBand";
-import { TextLink } from "../../Components/page/Links";
-import { container } from "../../Components/page/styles";
+import heroImage from "../../assets/images/homepage/section-5-img-3.jpg";
+import Section, { SectionIntro } from "../../Components/page/Section";
+import { CtaButton, TextLink } from "../../Components/page/Links";
 import { products } from "../../data/whatWeDo";
-
-const ALT_HREF = "/services/capital-markets/alternative-investments";
 
 export default function ProductPage() {
   const { product: slug } = useParams();
   const product = products.find((p) => p.slug === slug);
 
-  if (!product) return <Navigate to={ALT_HREF} replace />;
+  if (!product) return <Navigate to="/services#alternative-investments" replace />;
 
-  const [lead, ...rest] = product.paragraphs;
+  const strategyAnchor = product.strategy.toLowerCase().replace(/\s+/g, "-");
 
   return (
-    <>
-      <PageHero
-        crumbs={[
-          { label: "Home", href: "/" },
-          { label: "What We Do", href: "/services" },
-          { label: "Alternative Investments", href: ALT_HREF },
-          { label: product.name },
-        ]}
-        eyebrow={product.strategy}
-        title={product.name}
-      />
+    <main className="overflow-hidden bg-[#e9e6de] text-[#0c232e]">
+      <PageHero title={product.name} image={heroImage} />
 
-      <PartnerBand
-        title={product.name}
-        mark={product.name}
-        cta={
-          product.website
-            ? { label: "Learn More", href: product.website }
-            : undefined
-        }
-      >
-        <p>{lead}</p>
-        {rest.map((p) => (
-          <p key={p.slice(0, 24)}>{p}</p>
-        ))}
-        {!product.website && (
-          <p className="text-xs uppercase tracking-[0.14em] text-[#17252b]/45">
-            Website link to follow
-          </p>
-        )}
-      </PartnerBand>
+      <Section title={product.strategy}>
+        <SectionIntro>
+          {product.paragraphs.map((p) => (
+            <p key={p.slice(0, 24)}>{p}</p>
+          ))}
+        </SectionIntro>
 
-      <section className="bg-white">
-        <div className={`${container} py-14`}>
-          <div className="mx-auto max-w-7xl">
-            <TextLink href={`${ALT_HREF}#${product.strategy.toLowerCase().replace(/\s+/g, "-")}`}>
-              Back to Alternative Investments
-            </TextLink>
-          </div>
+        <div className="mt-10 flex flex-col items-center gap-10">
+          {product.website ? (
+            <CtaButton href={product.website}>Learn More</CtaButton>
+          ) : (
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#17252b]/45">
+              Website link to follow
+            </p>
+          )}
+          <TextLink href={`/services#${strategyAnchor}`}>
+            Back to Alternative Investments
+          </TextLink>
         </div>
-      </section>
-    </>
+      </Section>
+    </main>
   );
 }

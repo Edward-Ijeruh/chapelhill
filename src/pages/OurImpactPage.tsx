@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "../Components/page/PageHero";
-import Eyebrow from "../Components/page/Eyebrow";
-import Reveal from "../Components/page/Reveal";
+import heroImage from "../assets/images/homepage/section-2-img-3.jpg";
+import Section, { SectionIntro } from "../Components/page/Section";
 import BorderedCell, { BorderedGrid } from "../Components/page/BorderedCell";
-import { container, serif } from "../Components/page/styles";
+import { serif } from "../Components/page/styles";
 
 import priLogo from "../assets/images/impact/pri.png";
 import ungcLogo from "../assets/images/impact/ungc.png";
@@ -50,183 +50,106 @@ const commitments = [
 
 export default function OurImpactPage() {
   return (
-    <>
-      <PageHero
-        crumbs={[{ label: "Home", href: "/" }, { label: "Our Impact" }]}
-        title="Our Impact"
-      />
+    <main className="overflow-hidden bg-[#e9e6de] text-[#0c232e]">
+      <PageHero title="Our Impact" image={heroImage} />
 
-      {/* Impact statement */}
-      <section
-        id="impact-statement"
-        className="bg-white py-20 text-[#0d1d26] md:py-28"
-      >
-        <div className={container}>
-          <div className="mx-auto max-w-7xl">
-            <Eyebrow label="Our Impact" />
-            <h2
-              style={serif}
-              className="mt-8 text-4xl font-normal leading-[1.05] tracking-[-0.055em] md:text-5xl lg:text-6xl"
+      <Section id="impact-statement" title="Impact Statement">
+        <SectionIntro>
+          <p>
+            At Chapel Hill Denham, sustainability is at the heart of our
+            business underpinning every decision we make. We focus on areas
+            accretive to Africa's and Nigeria's economic and sustainable
+            development. We do this mostly through infrastructure finance,
+            green finance, gender lens investing as well as our service to the
+            communities in which we operate.
+          </p>
+          <p>
+            We invest in companies driving measurable social and environmental
+            impact alongside business performance and strong returns. With the
+            ability to invest across a wide variety of sectors, Chapel Hill
+            Denham has developed its expertise in the real assets sectors and
+            SMEs, helping them grow their businesses and increase their impact.
+          </p>
+        </SectionIntro>
+      </Section>
+
+      <Section id="sdgs-in-action" title="SDGs in Action" tone="dark">
+        <motion.img
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.2 }}
+          src={sdgGoals}
+          alt="The 17 UN Sustainable Development Goals"
+          className="mx-auto w-full max-w-4xl"
+        />
+
+        <SectionIntro tone="dark" className="mt-16 md:mt-20">
+          <p>
+            We believe that delivering measurable impact alongside commercial
+            financial returns helps unlock more funding for Africa's
+            businesses. We measure our impact by:
+          </p>
+        </SectionIntro>
+
+        <BorderedGrid
+          tone="dark"
+          className="mt-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3"
+        >
+          {measures.map((measure, index) => (
+            <BorderedCell
+              key={measure}
+              index={index}
+              tone="dark"
+              className="min-h-[230px]"
             >
-              Impact Statement
-            </h2>
-
-            <div className="mt-12 grid gap-12 md:grid-cols-12 md:gap-16">
-              <Reveal className="md:col-span-8">
-                <p
-                  style={serif}
-                  className="text-[clamp(1.6rem,2.8vw,2.6rem)] font-normal leading-[1.3] tracking-[-0.04em]"
-                >
-                  At Chapel Hill Denham, sustainability is at the heart of our
-                  business underpinning every decision we make.{" "}
-                  <span className="text-[#17252b]/55">
-                    We focus on areas accretive to Africa's and Nigeria's
-                    economic and sustainable development. We do this mostly
-                    through infrastructure finance, green finance, gender lens
-                    investing as well as our service to the communities in
-                    which we operate.
-                  </span>
-                </p>
-              </Reveal>
-
-              <Reveal
-                delay={0.1}
-                className="flex items-end md:col-span-4"
-              >
-                <p className="border-l-2 border-[#bb7332] pl-6 text-sm leading-7 text-[#17252b]/65 md:text-base md:leading-8">
-                  We invest in companies driving measurable social and
-                  environmental impact alongside business performance and
-                  strong returns. With the ability to invest across a wide
-                  variety of sectors, Chapel Hill Denham has developed its
-                  expertise in the real assets sectors and SMEs, helping them
-                  grow their businesses and increase their impact.
-                </p>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SDGs in action */}
-      <section
-        id="sdgs-in-action"
-        className="overflow-hidden bg-[#0c232e] py-24 text-white md:py-32"
-      >
-        <div className={container}>
-          <Reveal className="mx-auto max-w-7xl">
-            <Eyebrow label="Our Impact" tone="light" />
-            <h2
-              style={serif}
-              className="mt-8 text-4xl font-normal leading-[1.05] tracking-[-0.055em] md:text-5xl lg:text-6xl"
-            >
-              SDGs in Action
-            </h2>
-          </Reveal>
-
-          <Reveal className="mx-auto mt-12 max-w-7xl md:mt-16">
-            <img
-              src={sdgGoals}
-              alt="The 17 UN Sustainable Development Goals"
-              className="mx-auto w-full max-w-4xl"
-            />
-          </Reveal>
-
-          <div className="mx-auto mb-12 mt-16 max-w-7xl md:mt-24">
-            <Reveal>
-              <p
+              <span
                 style={serif}
-                className="max-w-3xl text-xl font-normal leading-[1.45] tracking-[-0.025em] text-white/90 md:text-2xl"
+                className="text-[clamp(1.8rem,2.8vw,3.1rem)] font-normal leading-[1.08] tracking-[-0.055em] text-white"
               >
-                We believe that delivering measurable impact alongside
-                commercial financial returns helps unlock more funding for
-                Africa's businesses. We measure our impact by:
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p className="mt-auto pt-10 text-base leading-[1.8] text-white/70">
+                {measure}
               </p>
-            </Reveal>
-          </div>
+            </BorderedCell>
+          ))}
+        </BorderedGrid>
+      </Section>
 
-          <BorderedGrid tone="light" className="sm:grid-cols-2 lg:grid-cols-3">
-            {measures.map((measure, index) => (
-              <BorderedCell
-                key={measure}
-                index={index}
-                tone="light"
-                className="min-h-[230px]"
+      <Section id="commitments" title="Commitments">
+        <BorderedGrid className="sm:grid-cols-2 lg:grid-cols-4">
+          {commitments.map((c, index) => (
+            <BorderedCell key={c.name} index={index} className="!p-0">
+              <a
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-full min-h-[250px] flex-col p-7 sm:p-8"
               >
-                <span
-                  style={serif}
-                  className="text-4xl font-medium tracking-tight text-white md:text-5xl"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="mt-auto pt-10 text-sm leading-7 text-white/75 md:text-base">
-                  {measure}
-                </p>
-              </BorderedCell>
-            ))}
-          </BorderedGrid>
-        </div>
-      </section>
-
-      {/* Commitments */}
-      <section
-        id="commitments"
-        className="bg-[#e9e6de] py-20 text-[#17252b] md:py-28"
-      >
-        <div className={container}>
-          <div className="mx-auto max-w-7xl">
-            <div className="grid gap-8 md:grid-cols-12 md:gap-16">
-              <Reveal className="md:col-span-7">
-                <Eyebrow label="Our Impact" />
-                <h2
-                  style={serif}
-                  className="mt-8 max-w-xl text-4xl font-normal leading-[1.05] tracking-[-0.055em] md:text-5xl"
-                >
-                  Commitments
-                </h2>
-              </Reveal>
-            </div>
-
-            <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {commitments.map((c, index) => (
-                <motion.li
-                  key={c.name}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.08 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                >
-                  <a
-                    href={c.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex h-full flex-col bg-white p-7 transition-shadow duration-300 hover:shadow-[0_24px_50px_rgba(12,35,46,0.12)]"
-                  >
-                    <div className="flex items-center justify-between">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#bb7332]">
-                        {c.relation}
-                      </p>
-                      <ArrowUpRight
-                        size={16}
-                        className="text-[#17252b]/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0d1d26]"
-                      />
-                    </div>
-                    <div className="flex flex-1 items-center py-10">
-                      <img
-                        src={c.logo}
-                        alt={c.name}
-                        className="h-12 w-auto object-contain"
-                      />
-                    </div>
-                    <p className="border-t border-[#17252b]/10 pt-4 text-[13px] leading-5 text-[#17252b]/70">
-                      {c.name}
-                    </p>
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-    </>
+                <div className="flex items-center justify-between">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#bb7332]">
+                    {c.relation}
+                  </p>
+                  <ArrowUpRight
+                    size={16}
+                    className="text-[#17252b]/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0d1d26]"
+                  />
+                </div>
+                <div className="flex flex-1 items-center py-10">
+                  <img
+                    src={c.logo}
+                    alt={c.name}
+                    className="h-12 w-auto object-contain"
+                  />
+                </div>
+                <p className="text-sm leading-6 text-[#59636a]">{c.name}</p>
+                <div className="mt-5 h-px w-8 bg-[#bb7332] transition-all duration-300 group-hover:w-14" />
+              </a>
+            </BorderedCell>
+          ))}
+        </BorderedGrid>
+      </Section>
+    </main>
   );
 }

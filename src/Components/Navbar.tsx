@@ -51,11 +51,8 @@ const menuItems: MenuItem[] = [
   {
     label: "What We Do",
     href: "/services",
-    dropdown: serviceItems.map((service) => ({
-      label: service.title,
-      href: service.link,
-      description: service.description,
-    })),
+    // Keeps the Capital Markets submenu (children) the content draft asks for
+    dropdown: serviceItems,
   },
   {
     label: "Our Impact",

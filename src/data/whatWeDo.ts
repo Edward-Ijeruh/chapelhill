@@ -33,42 +33,42 @@ export const segments: Segment[] = [
     title: "Capital Markets",
     summary:
       "We deliver results for founders, families, businesses and governments through advisory, wealth management, securities trading and other fiduciary services.",
-    href: "/services/capital-markets",
+    href: "/services#capital-markets",
   },
   {
     slug: "retirement-services",
     title: "Retirement Services",
     summary:
       "Through our strategic investment in PT Pensions Limited, we secure the financial future of Nigerians by managing long-term savings and investing them in opportunities that create value.",
-    href: "/services/retirement-services",
+    href: "/services#retirement-services",
   },
   {
     slug: "protection",
     title: "Protection",
     summary:
       "Through our insurance business, Cornerstone Insurance Plc, our capabilities extend into risk management and long-term protection solutions across life, non-life, and takaful offerings.",
-    href: "/services/protection",
+    href: "/services#protection",
   },
   {
     slug: "financial-technology",
     title: "Financial Technology",
     summary:
       "Through platforms such as InvestIN MFB and InvestNaija by Chapel Hill Denham, we deepen financial inclusion by providing individuals with access to savings and investment products across their lifecycle.",
-    href: "/services/financial-technology",
+    href: "/services#financial-technology",
   },
   {
     slug: "international",
     title: "International",
     summary:
       "Leveraging our extensive expertise, we extend our Capital Markets platform into Ghana and the United Kingdom.",
-    href: "/services/international",
+    href: "/services#international",
   },
   {
     slug: "investments",
     title: "Investments",
     summary:
       "We deploy capital into high-growth sectors accretive to Africa's long-term development, including financial services, e-commerce, gender lens, healthcare, creative economy, infrastructure & climate, and electricity trading.",
-    href: "/services/investments",
+    href: "/services#investments",
   },
 ];
 
@@ -78,24 +78,24 @@ export const capitalMarketsAreas = [
     title: "Investment Banking",
     summary:
       "Chapel Hill Denham is recognised as Nigeria's leading investment banking firm.",
-    href: "/services/capital-markets/investment-banking",
+    href: "/services#investment-banking",
   },
   {
     title: "Investment Management",
     summary: "Chapel Hill Denham is Nigeria's leading asset manager.",
-    href: "/services/capital-markets/investment-management",
+    href: "/services#investment-management",
   },
   {
     title: "Securities Trading",
     summary:
       "Chapel Hill Denham is a registered broker/dealer on the Nigerian Exchange Limited (NGX) and is licensed by the Securities and Exchange Commission of Nigeria.",
-    href: "/services/capital-markets/securities-trading",
+    href: "/services#securities-trading",
   },
   {
     title: "Alternative Investments",
     summary:
       "Chapel Hill Denham Management is the leading alternatives asset manager in Sub-Saharan Africa.",
-    href: "/services/capital-markets/alternative-investments",
+    href: "/services#alternative-investments",
   },
 ];
 

@@ -13,7 +13,7 @@ type BorderedCellProps = {
 export default function BorderedCell({
   children,
   index = 0,
-  tone = "dark",
+  tone = "light",
   className = "",
   id,
 }: BorderedCellProps) {
@@ -24,7 +24,7 @@ export default function BorderedCell({
       whileInView="visible"
       viewport={{ once: true, amount: 0.15 }}
       className={`group relative overflow-hidden border-b border-r p-7 sm:p-8 lg:p-10 ${
-        tone === "light" ? "border-white/15" : "border-[#17252b]/15"
+        tone === "dark" ? "border-white/20" : "border-[#17252b]/20"
       } ${className}`}
     >
       <svg
@@ -39,7 +39,7 @@ export default function BorderedCell({
           width="99"
           height="99"
           fill="none"
-          stroke={tone === "light" ? "rgba(255,255,255,0.8)" : "#17252b"}
+          stroke={tone === "dark" ? "rgba(255,255,255,0.8)" : "#17252b"}
           strokeWidth="0.45"
           vectorEffect="non-scaling-stroke"
           pathLength="1"
@@ -62,7 +62,7 @@ export default function BorderedCell({
 
 export function BorderedGrid({
   children,
-  tone = "dark",
+  tone = "light",
   className = "",
 }: {
   children: ReactNode;
@@ -72,7 +72,7 @@ export function BorderedGrid({
   return (
     <div
       className={`mx-auto grid max-w-7xl grid-cols-1 border-l border-t ${
-        tone === "light" ? "border-white/15" : "border-[#17252b]/15"
+        tone === "dark" ? "border-white/20" : "border-[#17252b]/20"
       } ${className}`}
     >
       {children}

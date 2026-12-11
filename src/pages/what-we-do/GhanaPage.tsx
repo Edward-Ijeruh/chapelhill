@@ -1,10 +1,11 @@
 import PageHero from "../../Components/page/PageHero";
-import Eyebrow from "../../Components/page/Eyebrow";
+import heroImage from "../../assets/images/homepage/section-5-img-2.jpg";
+import Section, { SectionIntro } from "../../Components/page/Section";
 import BorderedCell, { BorderedGrid } from "../../Components/page/BorderedCell";
-import { CtaButton } from "../../Components/page/Links";
+import { CtaButton, TextLink } from "../../Components/page/Links";
+import { serif } from "../../Components/page/styles";
 import priLogo from "../../assets/images/impact/pri.png";
 import twoXLogo from "../../assets/images/impact/2x-global.png";
-import { container, serif } from "../../Components/page/styles";
 
 const services = [
   {
@@ -49,119 +50,86 @@ const affiliations = [
 
 export default function GhanaPage() {
   return (
-    <>
-      <PageHero
-        crumbs={[
-          { label: "Home", href: "/" },
-          { label: "What We Do", href: "/services" },
-          { label: "International", href: "/services/international" },
-          { label: "Ghana" },
-        ]}
-        eyebrow="Chapel Hill Denham"
-        title="Ghana"
-        lead="Africa's Best Bank for Advisory"
-        aside={
-          <a
-            href="#what-we-do"
-            className="mt-6 inline-flex border-b border-[#bb7332]/60 pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:text-[#bb7332]"
-          >
-            What We Do
-          </a>
-        }
-      />
+    <main className="overflow-hidden bg-[#e9e6de] text-[#0c232e]">
+      <PageHero title="Chapel Hill Denham Ghana" image={heroImage} />
 
-      <section className="bg-white py-20 text-[#0d1d26] md:py-28">
-        <div className={container}>
-          <ul className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-3">
-            {affiliations.map((a) => (
-              <li key={a.label}>
-                <a
-                  href={a.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-full flex-col border border-[#17252b]/15 p-6 transition-colors hover:border-[#bb7332]/60"
-                >
-                  <p className="text-[10px] font-semibold uppercase leading-5 tracking-[0.18em] text-[#bb7332]">
-                    {a.label}
-                  </p>
-                  <img
-                    src={a.logo}
-                    alt={a.name}
-                    className="mt-6 h-11 w-auto self-start object-contain"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
+      <Section id="overview" title="Overview">
+        <p
+          style={serif}
+          className="text-center text-3xl font-normal tracking-[-0.04em] text-[#0c232e] md:text-4xl"
+        >
+          Africa's Best Bank for Advisory
+        </p>
 
-          <div className="mx-auto mt-20 grid max-w-7xl gap-8 md:mt-28 md:grid-cols-12 md:gap-16">
-            <div className="md:col-span-5">
-              <Eyebrow label="Chapel Hill Denham Ghana" />
-              <h2
-                style={serif}
-                className="mt-8 text-4xl font-normal leading-[1.05] tracking-[-0.055em] md:text-5xl"
+        <SectionIntro className="mt-10">
+          <p>
+            Chapel Hill Denham Ghana provides the full suite of investment
+            banking and financial advisory services to a diverse local and
+            international client base. Through the business in Ghana, we also
+            cover the rest of West Africa. Our history in the region dates back
+            to 2010 when our Accra office was established.
+          </p>
+        </SectionIntro>
+
+        <BorderedGrid className="mt-16 sm:grid-cols-3 lg:mt-20">
+          {affiliations.map((a, index) => (
+            <BorderedCell key={a.label} index={index} className="!p-0">
+              <a
+                href={a.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-full flex-col p-7 sm:p-8"
               >
-                Overview
-              </h2>
-            </div>
-            <p className="text-sm leading-7 text-[#17252b]/65 md:col-span-6 md:col-start-7 md:self-end md:text-base md:leading-8">
-              Chapel Hill Denham Ghana provides the full suite of investment
-              banking and financial advisory services to a diverse local and
-              international client base. Through the business in Ghana, we also
-              cover the rest of West Africa. Our history in the region dates
-              back to 2010 when our Accra office was established.
-            </p>
-          </div>
+                <p className="text-[10px] font-semibold uppercase leading-5 tracking-[0.18em] text-[#bb7332]">
+                  {a.label}
+                </p>
+                <img
+                  src={a.logo}
+                  alt={a.name}
+                  className="mt-8 h-11 w-auto self-start object-contain"
+                />
+              </a>
+            </BorderedCell>
+          ))}
+        </BorderedGrid>
+      </Section>
 
-          <div
-            id="what-we-do"
-            className="mx-auto mb-10 mt-20 max-w-7xl scroll-mt-28 md:mt-28"
+      <Section id="what-we-do" title="What We Do" tone="dark">
+        <BorderedGrid tone="dark" className="md:grid-cols-2">
+          {services.map((service, index) => (
+            <BorderedCell key={service.title} index={index} tone="dark">
+              <h3
+                style={serif}
+                className="text-2xl font-medium tracking-tight text-white md:text-3xl"
+              >
+                {service.title}
+              </h3>
+              <div className="mt-5 space-y-4 text-sm leading-7 text-white/65">
+                {service.paragraphs.map((p) => (
+                  <p key={p.slice(0, 32)}>{p}</p>
+                ))}
+              </div>
+              <div className="mt-auto pt-8">
+                <div className="h-px w-8 bg-[#bb7332] transition-all duration-300 group-hover:w-14" />
+              </div>
+            </BorderedCell>
+          ))}
+        </BorderedGrid>
+      </Section>
+
+      <Section>
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-10 text-center">
+          <p
+            style={serif}
+            className="text-3xl font-normal leading-[1.2] tracking-[-0.045em] text-[#0c232e] md:text-4xl"
           >
-            <Eyebrow label="Chapel Hill Denham Ghana" />
-            <h2
-              style={serif}
-              className="mt-8 text-4xl font-normal leading-[1.05] tracking-[-0.055em] md:text-5xl"
-            >
-              What We Do
-            </h2>
-          </div>
-          <BorderedGrid className="md:grid-cols-2">
-            {services.map((service, index) => (
-              <BorderedCell key={service.title} index={index}>
-                <h3
-                  style={serif}
-                  className="text-2xl font-medium tracking-tight md:text-3xl"
-                >
-                  {service.title}
-                </h3>
-                <div className="mt-5 space-y-4 text-sm leading-7 text-[#17252b]/65">
-                  {service.paragraphs.map((p) => (
-                    <p key={p.slice(0, 32)}>{p}</p>
-                  ))}
-                </div>
-              </BorderedCell>
-            ))}
-          </BorderedGrid>
+            Our proven history of success underscores our position as a leader
+            in the market.
+          </p>
+          <CtaButton href="/contact">Get in Touch</CtaButton>
+          <TextLink href="/services#international">Back to International</TextLink>
         </div>
-      </section>
-
-      <section className="overflow-hidden bg-[#0c232e] py-20 text-white md:py-24">
-        <div className={`${container} relative`}>
-          <div className="pointer-events-none absolute -left-24 -top-32 h-80 w-80 rounded-full border border-white/[0.06]" />
-          <div className="relative mx-auto flex max-w-7xl flex-col gap-10 md:flex-row md:items-end md:justify-between">
-            <p
-              style={serif}
-              className="max-w-2xl text-3xl font-normal leading-[1.15] tracking-[-0.045em] md:text-4xl"
-            >
-              Our proven history of success underscores our position as a leader
-              in the market.
-            </p>
-            <CtaButton href="/contact" tone="light">
-              Get in Touch
-            </CtaButton>
-          </div>
-        </div>
-      </section>
-    </>
+      </Section>
+    </main>
   );
 }

@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
-import Eyebrow from "../../Components/page/Eyebrow";
-import { container, serif } from "../../Components/page/styles";
+import { SectionTitle } from "../../Components/page/Section";
+import { serif } from "../../Components/page/styles";
 import { dealCategories } from "../../data/whatWeDo";
 import { deals } from "../../data/dealCredentials";
 import type { Deal, DealCategory } from "../../data/dealCredentials";
@@ -73,30 +73,18 @@ export default function DealCredentials() {
   };
 
   return (
-    <section
-      id="deal-credentials"
-      className="scroll-mt-20 bg-[#0c232e] py-20 text-white md:py-28"
-    >
-      <div className={container}>
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <Eyebrow label="Investment Banking" tone="light" />
-              <h2
-                style={serif}
-                className="mt-8 text-4xl font-normal leading-[1.05] tracking-[-0.055em] md:text-5xl"
-              >
-                Deal Credentials
-              </h2>
-              <p className="mt-5 text-sm text-white/55">
-                {deals.length} transactions as at September 2026.
-              </p>
-            </div>
+    <div id="deal-credentials" className="scroll-mt-28 pt-24 md:pt-32">
+      <SectionTitle label="Deal Credentials" tone="dark" className="!mb-10" />
+      <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col items-center gap-8">
+            <p className="text-sm text-white/55">
+              {deals.length} transactions as at September 2026.
+            </p>
 
             <div
               role="tablist"
               aria-label="Deal credential categories"
-              className="no-scrollbar flex w-full overflow-x-auto overflow-y-hidden border-b border-white/15 lg:w-auto"
+              className="no-scrollbar flex max-w-full overflow-x-auto overflow-y-hidden border-b border-white/20"
             >
               {dealCategories.map((c) => {
                 const selected = c.id === active;
@@ -137,7 +125,7 @@ export default function DealCredentials() {
 
           {/* Year filter */}
           <div
-            className="no-scrollbar mt-10 flex gap-2 overflow-x-auto"
+            className="no-scrollbar mt-10 flex gap-2 overflow-x-auto md:flex-wrap md:justify-center"
             aria-label="Filter by year"
             role="group"
           >
@@ -200,8 +188,7 @@ export default function DealCredentials() {
               </button>
             )}
           </div>
-        </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -34,7 +34,7 @@ function SmartLink({ href, children, className }: LinkProps) {
 export function CtaButton({
   href,
   children,
-  tone = "dark",
+  tone = "light",
   className = "",
 }: LinkProps & { tone?: "dark" | "light" }) {
   const Icon = isExternal(href) ? ArrowUpRight : ArrowRight;
@@ -43,7 +43,7 @@ export function CtaButton({
     <SmartLink
       href={href}
       className={`group inline-flex w-fit items-center gap-5 rounded-tl-xl rounded-br-xl rounded-tr-none rounded-bl-none bg-[#bb7332] px-6 py-4 text-sm font-medium text-white transition-colors duration-300 ${
-        tone === "light"
+        tone === "dark"
           ? "hover:bg-white hover:text-[#0d1d26]"
           : "hover:bg-[#17252b]"
       } ${className}`}
@@ -60,16 +60,16 @@ export function CtaButton({
 export function TextLink({
   href,
   children,
-  tone = "dark",
+  tone = "light",
   className = "",
 }: LinkProps & { tone?: "dark" | "light" }) {
   return (
     <SmartLink
       href={href}
       className={`inline-flex w-fit items-center gap-2 border-b pb-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ${
-        tone === "light"
-          ? "border-[#bb7332]/60 text-white hover:text-[#bb7332]"
-          : "border-[#17252b]/30 text-[#17252b] hover:border-[#0d1d26] hover:text-[#0d1d26]/65"
+        tone === "dark"
+          ? "border-[#bb7332] text-white hover:text-white/65"
+          : "border-[#bb7332] text-[#17252b] hover:text-[#17252b]/65"
       } ${className}`}
     >
       {children}
